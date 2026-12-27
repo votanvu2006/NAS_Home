@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>NAS · Theo dõi hệ thống</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0c121b;
+      --panel: #151e2b;
+      --line: #2a394b;
+      --text: #f1f5fb;
+      --muted: #a6b5c9;
+      --green: #55dec0;
+      --blue: #7caeff;
+      --yellow: #ffcc77;
+      --red: #ff8d9a;
+      font-family: system-ui, "Segoe UI", Ubuntu, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); }
+    .app { max-width: 1920px; min-height: 100dvh; margin: auto; padding: clamp(18px, 2.3vw, 36px); display: grid; grid-template-rows: auto 1fr auto; gap: 20px; }
+    header, .brand, .head-right, .global-state, .reading, .legend, .foot { display: flex; align-items: center; }
+    header, .foot { justify-content: space-between; gap: 16px; }
+    .brand, .head-right { gap: 14px; }
+    .mark { width: 46px; height: 46px; display: grid; place-items: center; border: 1px solid #335057; border-radius: 12px; background: #173039; color: var(--green); font-size: 21px; font-weight: 750; flex: none; }
+    h1 { margin: 0; font-size: clamp(22px, 2.35vw, 36px); letter-spacing: -.035em; }
+    .subtitle, .foot, .global-state, .unit, .legend, .device { color: var(--muted); }
+    .subtitle { margin-top: 4px; font-size: 13px; }
+    .global-state { gap: 8px; font-size: 13px; font-weight: 600; }
+    .lamp, .swatch { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--muted); flex: none; }
+    .lamp.live, .swatch { background: var(--green); }
+    .lamp.warn, .swatch.yellow { background: var(--yellow); }
+    .lamp.down { background: var(--red); }
+    .swatch.blue { background: var(--blue); }
+    .netdata-link { color: var(--text); background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 9px 13px; font-size: 13px; text-decoration: none; white-space: nowrap; }
+    a:focus-visible, summary:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+    main { display: grid; grid-template-rows: auto minmax(270px, 1fr); gap: 16px; }
+    .top-row, .bottom-row { display: grid; gap: 14px; }
+    .top-row { grid-template-columns: 1.35fr repeat(4, minmax(0, 1fr)); }
+    .bottom-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .card { min-width: 0; display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); padding: clamp(14px, 1.45vw, 24px); }
+    #card-storage { border-color: #3c6766; background: #142631; }
+    .card-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 6px; }
+    .title { font-size: 15px; font-weight: 650; }
+    .state { font-size: 11px; color: var(--muted); }
+    .state:empty { display: none; }
+    .state.stale { color: var(--yellow); }
+    .state.unavailable, .state.disconnected { color: var(--red); }
+    .reading { align-items: baseline; flex-wrap: wrap; column-gap: 7px; margin-top: 14px; }
+    .value { font-size: clamp(27px, 2.7vw, 50px); line-height: 1.12; font-weight: 650; letter-spacing: -.055em; white-space: nowrap; }
+    .value, .secondary, .stamp { font-variant-numeric: tabular-nums; }
+    .unit, .secondary { font-size: 13px; }
+    .secondary { color: #c6d2e3; min-height: 2.7em; margin-top: 5px; line-height: 1.35; }
+    .spark-wrap { position: relative; min-height: 55px; margin-top: 12px; flex: 1; }
+    .bottom-row .spark-wrap { min-height: 136px; }
+    canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .legend { flex-wrap: wrap; gap: 12px; margin-top: 10px; font-size: 11px; }
+    .legend span { display: inline-flex; align-items: center; gap: 5px; }
+    .foot { align-items: flex-start; flex-wrap: wrap; font-size: 12px; }
+    details { max-width: 100%; }
+    summary { cursor: pointer; }
+    .device { font-size: 12px; margin: 5px 0; overflow-wrap: anywhere; }
+    body { background: radial-gradient(ellipse at top left, #142636 0, var(--bg) 53%); }
+    .app { gap: 24px; }
+    header { padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+    .mark { border-radius: 9px; box-shadow: inset 0 0 20px #55dec015; }
+    .global-state { background: #111d29; border: 1px solid #2f4653; border-radius: 7px; padding: 9px 12px; }
+    .lamp.live { box-shadow: 0 0 12px #55dec077; }
+    main { grid-template-rows: auto minmax(310px, 1fr); }
+    .card { border-radius: 9px; background: linear-gradient(155deg, #182635, #111a26 75%); }
+    .card-head { padding-bottom: 9px; border-bottom: 1px solid #28394a; }
+    .title { color: #e4edf9; font-size: 16px; font-weight: 650; letter-spacing: normal; }
+    .value { font-size: clamp(28px, 2.9vw, 52px); font-weight: 700; letter-spacing: normal; }
+    .unit { font-size: 14px; color: #c1cfe1; }
+    .secondary { font-size: 14px; }
+    .plot-time, .legend { font-size: 12px; }
+    #card-storage .value { color: var(--green); }
+    .top-row .spark-wrap { min-height: 72px; }
+    .bottom-row .spark-wrap { min-height: 170px; }
+    .plot-time { display: flex; justify-content: space-between; gap: 8px; color: var(--muted); margin-top: 5px; padding-left: 47px; }
+    .legend { margin-top: 12px; }
+    @media (max-width: 1100px) {
+      .top-row { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      #card-storage { grid-column: 1 / -1; }
+    }
+    @media (max-width: 680px) {
+      header { flex-wrap: wrap; }
+      .top-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .bottom-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="brand">
+        <div class="mark" aria-hidden="true">N</div>
+        <div>
+          <h1>Tổng quan NAS</h1>
+          <div class="subtitle" id="subtitle">Giám sát hệ thống</div>
+        </div>
+      </div>
+      <div class="head-right">
+        <div class="global-state"><i class="lamp" id="global-lamp"></i><span id="global-status">ĐANG KẾT NỐI</span></div>
+        <a class="netdata-link" id="netdata-link" href="http://192.168.100.3:19999/" title="Mở giao diện Netdata gốc">Netdata gốc ↗</a>
+      </div>
+    </header>
+
+    <main>
+      <section class="top-row" aria-label="Tổng quan NAS">
+        <article class="card" id="card-storage">
+          <div class="card-head"><div><div class="title">Dung lượng NAS</div></div><span class="state" id="storage-state">Đang chờ</span></div>
+          <div class="reading"><span class="value" id="storage-value">—</span><span class="unit">còn trống</span></div>
+          <div class="secondary" id="storage-secondary">Đã dùng — · Tổng —</div>
+          <div class="spark-wrap"><canvas id="storage-chart" aria-label="Lịch sử dung lượng NAS 60 giây"></canvas></div>
+          <div class="legend"><span><i class="swatch blue"></i>Đã dùng</span><span><i class="swatch"></i>Còn trống</span><span><i class="swatch yellow"></i>Dự phòng root</span></div>
+        </article>
+
+        <article class="card" id="card-cpu">
+          <div class="card-head"><div><div class="title">CPU</div></div><span class="state" id="cpu-state">Đang chờ</span></div>
+          <div class="reading"><span class="value" id="cpu-value">—</span><span class="unit">%</span></div>
+          <div class="secondary">Mức sử dụng toàn hệ thống</div>
+          <div class="spark-wrap"><canvas id="cpu-chart" aria-label="Lịch sử CPU 60 giây"></canvas></div>
+        </article>
+        <article class="card" id="card-ram">
+          <div class="card-head"><div><div class="title">RAM</div></div><span class="state" id="ram-state">Đang chờ</span></div>
+          <div class="reading"><span class="value" id="ram-value">—</span><span class="unit">GiB</span></div>
+          <div class="secondary" id="ram-secondary">— / — GiB · —%</div>
+          <div class="spark-wrap"><canvas id="ram-chart" aria-label="Lịch sử RAM 60 giây"></canvas></div>
+        </article>
+        <article class="card" id="card-cpu-temp">
+          <div class="card-head"><div><div class="title">Nhiệt độ CPU</div></div><span class="state" id="cpu-temp-state">Đang chờ</span></div>
+          <div class="reading"><span class="value" id="cpu-temp-value">—</span><span class="unit">°C</span></div>
+          <div class="secondary">Cảm biến gói CPU</div>
+          <div class="spark-wrap"><canvas id="cpu-temp-chart" aria-label="Lịch sử nhiệt độ CPU 60 giây"></canvas></div>
+        </article>
+        <article class="card" id="card-hdd-temp">
+          <div class="card-head"><div><div class="title">Nhiệt độ HDD</div></div><span class="state" id="hdd-temp-state">Đang chờ</span></div>
+          <div class="reading"><span class="value" id="hdd-temp-value">—</span><span class="unit">°C</span></div>
+          <div class="secondary">Cảm biến SMART</div>
+          <div class="spark-wrap"><canvas id="hdd-temp-chart" aria-label="Lịch sử nhiệt độ HDD 60 giây"></canvas></div>
+        </article>
+      </section>
+
+      <section class="bottom-row" aria-label="Hoạt động ổ đĩa và mạng">
+        <article class="card" id="card-disk-io">
+          <div class="card-head"><div><div class="title">Đọc / ghi HDD</div></div><span class="state" id="disk-io-state">Đang chờ</span></div>
+          <div class="reading"><span class="value" id="disk-read-value">—</span><span class="unit">đọc KiB/s</span></div>
+          <div class="secondary" id="disk-write-value">Ghi — KiB/s</div>
+          <div class="spark-wrap"><canvas id="disk-io-chart" aria-label="Lịch sử đọc ghi HDD 60 giây"></canvas></div>
+          <div class="plot-time" aria-hidden="true"><span>60 giây trước</span><span>Hiện tại</span></div>
+          <div class="legend"><span><i class="swatch blue"></i>Đọc</span><span><i class="swatch yellow"></i>Ghi</span></div>
+        </article>
+        <article class="card" id="card-network">
+          <div class="card-head"><div><div class="title">Ethernet</div></div><span class="state" id="network-state">Đang chờ</span></div>
+          <div class="reading"><span class="value" id="network-receive-value">—</span><span class="unit">nhận kbit/s</span></div>
+          <div class="secondary" id="network-send-value">Gửi — kbit/s</div>
+          <div class="spark-wrap"><canvas id="network-chart" aria-label="Lịch sử Ethernet 60 giây"></canvas></div>
+          <div class="plot-time" aria-hidden="true"><span>60 giây trước</span><span>Hiện tại</span></div>
+          <div class="legend"><span><i class="swatch blue"></i>Nhận</span><span><i class="swatch yellow"></i>Gửi</span></div>
+        </article>
+      </section>
+    </main>
+
+    <footer class="foot"><details><summary>Nguồn dữ liệu và thiết bị</summary><div class="device">Netdata · lịch sử 60 giây · làm mới mỗi 2 giây</div><div class="device" id="hardware-details"></div><div class="device" id="hdd-temp-secondary"></div><div class="device" id="storage-device">/srv/nas · disk_space./srv/nas · GiB</div>
+      <div class="device" id="cpu-source">system.cpu · %</div>
+      <div class="device" id="ram-source">system.ram · MiB</div>
+      <div class="device" id="cpu-temp-source">Package · °C</div>
+      <div class="device" id="hdd-temp-source">SMART · °C</div>
+      <div class="device" id="disk-io-source">disk.sda · KiB/s</div>
+      <div class="device" id="network-source">enp1s0 · kilobits/s</div></details><span class="stamp" id="updated-at">Chưa có lần cập nhật</span></footer>
+  </div>
+  <script>
+    const COLORS = { green: '#55dec0', blue: '#7caeff', yellow: '#ffcc77', grid: '#ffffff18' };
+    const CHARTS = {
+      cpu: ['cpu-chart'], ram: ['ram-chart'], cpu_temp: ['cpu-temp-chart'], hdd_temp: ['hdd-temp-chart'],
+      nas: ['storage-chart'], disk_io: ['disk-io-chart'], network: ['network-chart']
+    };
+    const STATE_IDS = {
+      cpu: 'cpu-state', ram: 'ram-state', cpu_temp: 'cpu-temp-state', hdd_temp: 'hdd-temp-state',
+      nas: 'storage-state', disk_io: 'disk-io-state', network: 'network-state'
+    };
+    let latestPayload = null;
+    let dashboardReachable = true;
+
+    function dimension(sample, name) {
+      const v = sample && sample.values ? sample.values[name] : null;
+      return typeof v === 'number' && Number.isFinite(v) ? v : null;
+    }
+    function sumCpu(sample) {
+      if (!sample || !sample.values) return null;
+      const values = Object.values(sample.values).filter(v => typeof v === 'number' && Number.isFinite(v));
+      return values.length ? values.reduce((a, b) => a + b, 0) : null;
+    }
+    function ramValues(sample) {
+      const used = dimension(sample, 'used');
+      const free = dimension(sample, 'free');
+      const cached = dimension(sample, 'cached');
+      const buffers = dimension(sample, 'buffers');
+      if ([used, free, cached, buffers].some(v => v === null)) return null;
+      return { used, total: used + free + cached + buffers, free, cached, buffers };
+    }
+    function storageValues(sample) {
+      const used = dimension(sample, 'used');
+      const available = dimension(sample, 'avail');
+      const reserved = dimension(sample, 'reserved_for_root');
+      if ([used, available, reserved].some(v => v === null)) return null;
+      return { used, available, reserved, total: used + available + reserved };
+    }
+    function history(metric, getter) {
+      if (!metric || !Array.isArray(metric.history)) return [];
+      return metric.history.map(sample => ({ time: sample.time, value: getter(sample) })).filter(item => item.value !== null);
+    }
+    function historySeries(metric, getter, key) {
+      if (!metric || !Array.isArray(metric.history)) return [];
+      return metric.history.map(sample => ({ time: sample.time, value: getter(sample)?.[key] ?? null })).filter(item => item.value !== null);
+    }
+    function format(value, digits = 1) {
+      return typeof value === 'number' && Number.isFinite(value) ? value.toFixed(digits) : '—';
+    }
+    function formatGiB(value) {
+      if (typeof value !== 'number' || !Number.isFinite(value)) return '—';
+      return value < 1 ? `${(value * 1024).toFixed(1)} MiB` : `${value.toFixed(1)} GiB`;
+    }
+    function setValue(id, text) { document.getElementById(id).textContent = text; }
+    function setState(name, metric) {
+      const node = document.getElementById(STATE_IDS[name]);
+      if (!node) return;
+      node.classList.remove('stale', 'unavailable', 'disconnected');
+      node.removeAttribute('title');
+      if (!metric) {
+        node.textContent = 'Mất kết nối';
+        node.classList.add('disconnected');
+      } else if (metric.status === 'live') {
+        node.textContent = '';
+      } else if (metric.status === 'stale') {
+        node.textContent = `CŨ · ${Math.max(0, Math.round(metric.age_seconds || 0))}s`;
+        node.classList.add('stale');
+        node.title = metric.error || 'Dữ liệu cũ';
+      } else {
+        node.textContent = 'Thiếu dữ liệu';
+        node.classList.add('unavailable');
+        node.title = metric.error || 'Không lấy được dữ liệu';
+      }
+    }
+    function draw(canvasId, seriesList) {
+      const canvas = document.getElementById(canvasId);
+      if (!canvas) return;
+      const box = canvas.getBoundingClientRect();
+      if (box.width < 2 || box.height < 2) return;
+      const ratio = window.devicePixelRatio || 1;
+      canvas.width = Math.round(box.width * ratio);
+      canvas.height = Math.round(box.height * ratio);
+      const ctx = canvas.getContext('2d');
+      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+      const width = box.width, height = box.height;
+      ctx.clearRect(0, 0, width, height);
+      const points = seriesList.flatMap(series => series.points);
+      if (!points.length) return;
+      const all = points.map(point => point.value);
+      const detailed = canvasId === 'disk-io-chart' || canvasId === 'network-chart';
+      const left = detailed ? 47 : 0;
+      const top = 9;
+      const bottom = height - 9;
+      const end = Math.max(...points.map(point => point.time));
+      const start = end - 60;
+      let min = detailed ? 0 : Math.min(...all);
+      let max = Math.max(...all);
+      if (detailed) {
+        const magnitude = 10 ** Math.floor(Math.log10(max || 1));
+        max = Math.ceil((max || 1) / magnitude) * magnitude;
+      } else {
+        const pad = (max - min) * .12 || Math.abs(max) * .08 || 1;
+        min -= pad;
+        max += pad;
+      }
+      ctx.strokeStyle = COLORS.grid;
+      ctx.fillStyle = '#c1cfe1';
+      ctx.font = '12px system-ui, sans-serif';
+      ctx.textBaseline = 'middle';
+      ctx.lineWidth = 1;
+      for (let i = 0; i <= 4; i++) {
+        const y = top + (bottom - top) * i / 4;
+        const x = left + (width - left) * i / 4;
+        ctx.beginPath(); ctx.moveTo(left, y); ctx.lineTo(width, y); ctx.stroke();
+        if (detailed) {
+          ctx.fillText(Number((max * (1 - i / 4)).toPrecision(3)).toString(), 1, y, left - 5);
+          ctx.beginPath(); ctx.moveTo(x, top); ctx.lineTo(x, bottom); ctx.stroke();
+        }
+      }
+      for (const series of seriesList) {
+        const visible = series.points.filter(point => point.time >= start);
+        if (!visible.length) continue;
+        ctx.beginPath();
+        ctx.strokeStyle = series.color;
+        ctx.lineWidth = 2.25;
+        ctx.lineJoin = 'round';
+        ctx.lineCap = 'round';
+        visible.forEach((point, index) => {
+          const x = left + (point.time - start) / 60 * (width - left);
+          const y = bottom - (point.value - min) / (max - min) * (bottom - top);
+          const previous = visible[index - 1];
+          if (!previous || point.time - previous.time > 4) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        });
+        ctx.stroke();
+      }
+    }
+    function one(metric, getter) { return metric && metric.latest ? getter({values: metric.latest}) : null; }
+    function render(payload) {
+      latestPayload = payload;
+      setValue('subtitle', 'Giám sát hệ thống');
+      const m = payload.metrics || {};
+      const netdataOk = payload.netdata && payload.netdata.status === 'connected';
+      const states = Object.values(m).map(x => x.status);
+      const bad = states.some(s => s === 'stale' || s === 'unavailable');
+      const lamp = document.getElementById('global-lamp');
+      lamp.classList.remove('live', 'warn', 'down');
+      if (!netdataOk) {
+        lamp.classList.add('down'); setValue('global-status', 'Netdata mất kết nối');
+      } else if (bad) {
+        lamp.classList.add('warn'); setValue('global-status', 'Dữ liệu cũ hoặc thiếu');
+      } else {
+        lamp.classList.add('live'); setValue('global-status', 'Trực tiếp');
+      }
+      const node = payload.disk || {};
+      const nic = payload.interface || {};
+      if (window.location.hostname !== '127.0.0.1') {
+        document.getElementById('netdata-link').href = `${window.location.protocol}//${window.location.hostname}:19999/`;
+      }
+      setValue('hardware-details', `${node.model || 'Ổ NAS'}${node.block_device ? ` · /dev/${node.block_device}` : ''} · ${nic.name || 'enp1s0'} · Netdata ${payload.netdata?.version || '—'}`);
+      if (node.serial) setValue('hdd-temp-secondary', `Serial ${node.serial}`);
+      else if (node.error) setValue('hdd-temp-secondary', node.error);
+      if (node.model || node.block_device) {
+        setValue('storage-device', `${node.source || '/srv/nas'} → /srv/nas · ${node.model || node.block_device}`);
+        setValue('disk-io-source', `disk.${node.block_device || '—'} · KiB/s · ${node.model || ''}`);
+      }
+      for (const key of Object.keys(CHARTS)) setState(key, netdataOk ? m[key] : null);
+
+      const cpuMetric = m.cpu;
+      const cpu = cpuMetric?.latest ? sumCpu({values: cpuMetric.latest}) : null;
+      setValue('cpu-value', format(cpu, 1));
+      setValue('cpu-source', `${cpuMetric?.chart_id || 'system.cpu'} · ${cpuMetric?.units || 'percentage'}`);
+      draw('cpu-chart', [{points: history(cpuMetric, sumCpu), color: COLORS.green}]);
+
+      const ramMetric = m.ram;
+      const ram = one(ramMetric, ramValues);
+      setValue('ram-value', ram ? (ram.used / 1024).toFixed(2) : '—');
+      setValue('ram-secondary', ram ? `${(ram.used / 1024).toFixed(2)} / ${(ram.total / 1024).toFixed(2)} GiB · ${(ram.used / ram.total * 100).toFixed(1)}%` : 'Không có dữ liệu RAM');
+      setValue('ram-source', `${ramMetric?.chart_id || 'system.ram'} · ${ramMetric?.units || 'MiB'}`);
+      draw('ram-chart', [{points: historySeries(ramMetric, ramValues, 'used').map(p => ({time:p.time,value:p.value / 1024})), color: COLORS.blue}]);
+
+      const cpuTempMetric = m.cpu_temp;
+      setValue('cpu-temp-value', format(one(cpuTempMetric, s => dimension(s, 'input')), 1));
+      setValue('cpu-temp-source', `${cpuTempMetric?.chart_id || 'CPU Package'} · ${cpuTempMetric?.units || 'degrees Celsius'}`);
+      draw('cpu-temp-chart', [{points: history(cpuTempMetric, s => dimension(s, 'input')), color: COLORS.yellow}]);
+
+      const hddTempMetric = m.hdd_temp;
+      setValue('hdd-temp-value', format(one(hddTempMetric, s => dimension(s, 'temperature')), 0));
+      setValue('hdd-temp-source', `${hddTempMetric?.chart_id || 'SMART HDD'} · ${hddTempMetric?.units || 'Celsius'}`);
+      draw('hdd-temp-chart', [{points: history(hddTempMetric, s => dimension(s, 'temperature')), color: COLORS.yellow}]);
+
+      const storageMetric = m.nas;
+      const storage = one(storageMetric, storageValues);
+      setValue('storage-value', storage ? formatGiB(storage.available) : '—');
+      setValue('storage-secondary', storage ? `Đã dùng ${formatGiB(storage.used)} · Tổng ${formatGiB(storage.total)} · Root dự phòng ${formatGiB(storage.reserved)}` : 'Không có dữ liệu /srv/nas');
+      const storageUsed = historySeries(storageMetric, storageValues, 'used');
+      const storageFree = historySeries(storageMetric, storageValues, 'available');
+      const storageReserved = historySeries(storageMetric, storageValues, 'reserved');
+      draw('storage-chart', [
+        {points: storageUsed, color: COLORS.blue}, {points: storageFree, color: COLORS.green}, {points: storageReserved, color: COLORS.yellow}
+      ]);
+
+      const diskMetric = m.disk_io;
+      const reads = one(diskMetric, s => dimension(s, 'reads'));
+      const writes = one(diskMetric, s => dimension(s, 'writes'));
+      setValue('disk-read-value', format(reads === null ? null : Math.abs(reads), 1));
+      setValue('disk-write-value', `Ghi ${writes === null ? '—' : format(Math.abs(writes), 1)} KiB/s`);
+      draw('disk-io-chart', [
+        {points: history(diskMetric, s => { const v=dimension(s,'reads'); return v===null?null:Math.abs(v); }), color: COLORS.blue},
+        {points: history(diskMetric, s => { const v=dimension(s,'writes'); return v===null?null:Math.abs(v); }), color: COLORS.yellow}
+      ]);
+
+      const networkMetric = m.network;
+      const received = one(networkMetric, s => dimension(s, 'received'));
+      const sent = one(networkMetric, s => dimension(s, 'sent'));
+      setValue('network-receive-value', format(received === null ? null : Math.abs(received), 1));
+      setValue('network-send-value', `Gửi ${sent === null ? '—' : format(Math.abs(sent), 1)} kbit/s`);
+      setValue('network-source', `${networkMetric?.chart_id || 'net.enp1s0'} · ${networkMetric?.units || 'kilobits/s'}`);
+      draw('network-chart', [
+        {points: history(networkMetric, s => { const v=dimension(s,'received'); return v===null?null:Math.abs(v); }), color: COLORS.blue},
+        {points: history(networkMetric, s => { const v=dimension(s,'sent'); return v===null?null:Math.abs(v); }), color: COLORS.yellow}
+      ]);
+
+      const date = payload.checked_at_local ? new Date(payload.checked_at_local) : new Date();
+      setValue('updated-at', `Cập nhật ${date.toLocaleTimeString('vi-VN', {hour12:false})}`);
+      dashboardReachable = true;
+    }
+    function markDashboardUnavailable(error) {
+      dashboardReachable = false;
+      const lamp = document.getElementById('global-lamp');
+      lamp.classList.remove('live', 'warn'); lamp.classList.add('down');
+      setValue('global-status', 'Dashboard mất kết nối');
+      setValue('subtitle', error || 'Không lấy được dữ liệu mới');
+      setValue('updated-at', 'Giá trị hiện tại bị ẩn vì không có dữ liệu mới');
+      for (const key of Object.keys(CHARTS)) {
+        setState(key, null);
+        const ids = key === 'disk_io' ? ['disk-read-value','disk-write-value'] : key === 'network' ? ['network-receive-value','network-send-value'] : key === 'nas' ? ['storage-value','storage-secondary'] : [`${key.replace('_temp','-temp')}-value`];
+        if (key === 'ram') ids.push('ram-secondary');
+        for (const id of ids) { const el=document.getElementById(id); if(el) el.textContent='—'; }
+        for (const canvasId of CHARTS[key]) draw(canvasId, []);
+      }
+    }
+    async function refresh() {
+      try {
+        const response = await fetch('/api/metrics', {cache: 'no-store'});
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        render(await response.json());
+      } catch (error) {
+        markDashboardUnavailable(`Không kết nối dashboard: ${error.message}`);
+      } finally {
+        window.setTimeout(refresh, 2000);
+      }
+    }
+    window.addEventListener('resize', () => { if (dashboardReachable && latestPayload) render(latestPayload); });
+    refresh();
+  </script>
+</body>
+</html>

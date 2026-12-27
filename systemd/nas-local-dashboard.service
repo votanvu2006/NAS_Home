@@ -1,0 +1,14 @@
+[Unit]
+Description=Loopback NAS metrics dashboard
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/home/votanvu/nas-setup
+ExecStart=/usr/bin/python3 /home/votanvu/nas-setup/nas_dashboard_server.py
+Restart=on-failure
+RestartSec=2
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=default.target

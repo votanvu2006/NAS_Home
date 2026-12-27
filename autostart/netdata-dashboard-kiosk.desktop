@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=NAS Local Dashboard Kiosk
+Comment=Open the local NAS metrics dashboard after desktop login
+Exec=/home/votanvu/nas-setup/start-dashboard.sh
+Terminal=false
+NoDisplay=true
+X-GNOME-Autostart-enabled=true
