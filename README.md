@@ -1,20 +1,20 @@
 # NAS Home
 
-Dashboard tiếng Việt để theo dõi máy chủ NAS chạy Ubuntu trong mạng nội bộ. Giao diện hiển thị CPU, RAM, nhiệt độ CPU và HDD, dung lượng NAS, tốc độ đọc/ghi ổ đĩa và lưu lượng Ethernet. Số liệu đến từ Netdata Agent, với biểu đồ lịch sử 60 giây và làm mới khoảng 2 giây/lần. Khi mất kết nối hoặc thiếu mẫu, giao diện hiển thị trạng thái tương ứng.
+A dashboard for monitoring an Ubuntu NAS on a local network. It shows CPU and RAM usage, CPU and HDD temperatures, storage capacity, disk I/O, and Ethernet traffic. The dashboard polls Netdata about every two seconds and displays 60 seconds of metric history. Missing or stale data is flagged on the page.
 
-## Truy cập
+## Access
 
-| Dịch vụ | Địa chỉ mặc định |
+| Service | Default address |
 | --- | --- |
-| Dashboard trên máy Ubuntu | `http://127.0.0.1:19998/` |
-| Dashboard từ máy khác trong LAN | `http://192.168.100.3:19998/` |
-| Netdata chi tiết trên máy Ubuntu | `http://127.0.0.1:19999/` |
+| Dashboard on Ubuntu | `http://127.0.0.1:19998/` |
+| Dashboard from another device on the LAN | `http://192.168.100.3:19998/` |
+| Netdata on Ubuntu | `http://127.0.0.1:19999/` |
 
-Dashboard chỉ hiển thị tình trạng hệ thống. Tệp dùng chung được mở qua Samba bằng File Explorer trên Windows, chẳng hạn qua ổ mạng `V:` đã được cấu hình.
+Use the dashboard to monitor the server. To open shared files, connect to Samba from Windows File Explorer, for example through a configured `V:` network drive.
 
-## Chạy trên Ubuntu
+## Run on Ubuntu
 
-Cần Python 3, Netdata Agent chạy trên cổng `19999` và các tiện ích `findmnt` và `lsblk`. Máy chủ dashboard dùng thư viện chuẩn Python.
+You need Python 3, Netdata Agent listening on port `19999`, and the `findmnt` and `lsblk` utilities. The web server uses the Python standard library.
 
 ```bash
 git clone https://github.com/votanvu2006/NAS_Home.git
@@ -22,27 +22,27 @@ cd NAS_Home
 python3 nas_dashboard_server.py
 ```
 
-Mở `http://127.0.0.1:19998/` để kiểm tra. Nếu dùng máy khác với NAS ban đầu, chỉnh `LAN_HOST`, card mạng và mã cảm biến trong `nas_dashboard_server.py` theo phần cứng thực tế. Biểu đồ dung lượng dựa trên điểm gắn `/srv/nas`.
+Open `http://127.0.0.1:19998/` to check the dashboard. For a different NAS host, adjust `LAN_HOST`, the network interface, and sensor chart IDs in `nas_dashboard_server.py` as needed. The storage chart uses the `/srv/nas` mount point.
 
 ```bash
 curl -fsS http://127.0.0.1:19998/health
 curl -fsS http://127.0.0.1:19998/api/metrics
 ```
 
-`/health` kiểm tra máy chủ dashboard. `/api/metrics` trả dữ liệu và trạng thái kết nối Netdata.
+`/health` checks the dashboard server. `/api/metrics` returns the metrics and Netdata connection status.
 
-## Tệp trong repo
+## Repository contents
 
-| Tệp | Vai trò |
+| File | Purpose |
 | --- | --- |
-| `nas-dashboard.html` | Giao diện và biểu đồ |
-| `nas_dashboard_server.py` | Máy chủ HTTP và API đọc Netdata |
-| `systemd/nas-local-dashboard.service` | Mẫu dịch vụ systemd theo người dùng |
-| `autostart/netdata-dashboard-kiosk.desktop` | Mẫu tự mở Firefox kiosk sau khi đăng nhập Ubuntu |
-| `start-dashboard.sh`, `open-netdata.sh` | Script mở dashboard và Netdata |
+| `nas-dashboard.html` | Dashboard interface and charts |
+| `nas_dashboard_server.py` | HTTP server and Netdata metrics API |
+| `systemd/nas-local-dashboard.service` | User-level systemd service template |
+| `autostart/netdata-dashboard-kiosk.desktop` | GNOME autostart template for Firefox kiosk mode |
+| `start-dashboard.sh`, `open-netdata.sh` | Launch scripts for the dashboard and Netdata |
 
-Các mẫu tự khởi động dùng đường dẫn cài đặt `~/nas-setup` trên máy ban đầu. Sửa đường dẫn cứng trong tệp `.service` và `.desktop` trước khi dùng trên tài khoản hoặc thư mục khác. Xem [hướng dẫn vận hành](nas-dashboard-guide.md) để biết nguồn của từng chỉ số và cách kiểm tra dịch vụ.
+The startup templates reference the original installation under `~/nas-setup`. Update the absolute paths in the `.service` and `.desktop` files if you install under a different directory or user account. See the [operations guide](nas-dashboard-guide.md) for chart sources and service checks.
 
-## Phạm vi
+## Scope
 
-Repo lưu mã dashboard. Số liệu trực tiếp cần máy Ubuntu và Netdata đang chạy. Dữ liệu trong ổ mạng, tài khoản Samba và bản sao lưu được quản lý riêng trên hệ thống lưu trữ.
+Live metrics require the Ubuntu NAS and Netdata to be running. NAS files, Samba accounts, and backups are managed separately.

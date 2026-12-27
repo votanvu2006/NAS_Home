@@ -7,7 +7,7 @@
 - The GNOME autostart entry `~/.config/autostart/netdata-dashboard-kiosk.desktop` runs `start-dashboard.sh` after Ubuntu sign-in.
 - The user service `nas-local-dashboard.service` starts the local web server at sign-in and restarts it if it exits. The launcher starts the service if needed, then opens the page in Firefox kiosk mode. It does not wait for Netdata, so a Netdata outage is shown on the page instead of preventing the dashboard from opening.
 - Run `~/nas-setup/start-dashboard.sh` to reopen the NAS dashboard.
-- From the Windows laptop, open `http://192.168.100.3:19998/`. The page's **Netdata gốc** link follows the address used to open the page, so it opens the original Agent interface on the same host. On the PC, `~/nas-setup/open-netdata.sh` also opens the original interface from a terminal. Use `Alt+Left` to return to the local dashboard if the link replaced the current page.
+- From the Windows laptop, open `http://192.168.100.3:19998/`. The page's **Netdata Dashboard** link follows the address used to open the page, so it opens the original Agent interface on the same host. On the PC, `~/nas-setup/open-netdata.sh` also opens the original interface from a terminal. Use `Alt+Left` to return to the local dashboard if the link replaced the current page.
 - Use `Alt+F4` to close a kiosk window.
 
 ## Metrics and source validation
@@ -26,7 +26,7 @@ The web page polls its local server about every two seconds. The Python server r
 
 At setup time, `/srv/nas` is `/dev/sda1` on the WDC WD10EZEX-00BBHA0, so the HDD charts are `disk.sda` and `smartctl.device_sda_type_sat_temperature`. These are resolved again at runtime. The chart IDs and actual units appear on each card.
 
-If Netdata is unreachable, a chart is missing, the mount or interface is missing, or a sample is older than its allowed freshness window, the page shows **MẤT KẾT NỐI**, **KHÔNG CÓ DỮ LIỆU**, or **CŨ**. Missing values remain an em dash and are never converted to zero. The HDD temperature chart has a 30-second freshness limit because Netdata samples it every 10 seconds; other charts use at least an 8-second limit.
+If Netdata is unreachable, a chart is missing, the mount or interface is missing, or a sample is older than its allowed freshness window, the page shows **DISCONNECTED**, **NO DATA**, or **STALE**. Missing values remain an em dash and are never converted to zero. The HDD temperature chart has a 30-second freshness limit because Netdata samples it every 10 seconds; other charts use at least an 8-second limit.
 
 ## Manual checks
 

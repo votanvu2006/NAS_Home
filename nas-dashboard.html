@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="vi">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
-  <title>NAS · Theo dõi hệ thống</title>
+  <title>NAS · System Monitoring</title>
   <style>
     :root {
       color-scheme: dark;
@@ -99,79 +99,79 @@
       <div class="brand">
         <div class="mark" aria-hidden="true">N</div>
         <div>
-          <h1>Tổng quan NAS</h1>
-          <div class="subtitle" id="subtitle">Giám sát hệ thống</div>
+          <h1>NAS Overview</h1>
+          <div class="subtitle" id="subtitle">System Monitoring</div>
         </div>
       </div>
       <div class="head-right">
-        <div class="global-state"><i class="lamp" id="global-lamp"></i><span id="global-status">ĐANG KẾT NỐI</span></div>
-        <a class="netdata-link" id="netdata-link" href="http://192.168.100.3:19999/" title="Mở giao diện Netdata gốc">Netdata gốc ↗</a>
+        <div class="global-state"><i class="lamp" id="global-lamp"></i><span id="global-status">Connecting</span></div>
+        <a class="netdata-link" id="netdata-link" href="http://192.168.100.3:19999/" title="Open the Netdata dashboard">Netdata Dashboard ↗</a>
       </div>
     </header>
 
     <main>
-      <section class="top-row" aria-label="Tổng quan NAS">
+      <section class="top-row" aria-label="NAS Overview">
         <article class="card" id="card-storage">
-          <div class="card-head"><div><div class="title">Dung lượng NAS</div></div><span class="state" id="storage-state">Đang chờ</span></div>
-          <div class="reading"><span class="value" id="storage-value">—</span><span class="unit">còn trống</span></div>
-          <div class="secondary" id="storage-secondary">Đã dùng — · Tổng —</div>
-          <div class="spark-wrap"><canvas id="storage-chart" aria-label="Lịch sử dung lượng NAS 60 giây"></canvas></div>
-          <div class="legend"><span><i class="swatch blue"></i>Đã dùng</span><span><i class="swatch"></i>Còn trống</span><span><i class="swatch yellow"></i>Dự phòng root</span></div>
+          <div class="card-head"><div><div class="title">NAS Storage</div></div><span class="state" id="storage-state">Waiting</span></div>
+          <div class="reading"><span class="value" id="storage-value">—</span><span class="unit">free</span></div>
+          <div class="secondary" id="storage-secondary">Used — · Total —</div>
+          <div class="spark-wrap"><canvas id="storage-chart" aria-label="60-second NAS storage history"></canvas></div>
+          <div class="legend"><span><i class="swatch blue"></i>Used</span><span><i class="swatch"></i>Free</span><span><i class="swatch yellow"></i>Root reserve</span></div>
         </article>
 
         <article class="card" id="card-cpu">
-          <div class="card-head"><div><div class="title">CPU</div></div><span class="state" id="cpu-state">Đang chờ</span></div>
+          <div class="card-head"><div><div class="title">CPU</div></div><span class="state" id="cpu-state">Waiting</span></div>
           <div class="reading"><span class="value" id="cpu-value">—</span><span class="unit">%</span></div>
-          <div class="secondary">Mức sử dụng toàn hệ thống</div>
-          <div class="spark-wrap"><canvas id="cpu-chart" aria-label="Lịch sử CPU 60 giây"></canvas></div>
+          <div class="secondary">Total system utilization</div>
+          <div class="spark-wrap"><canvas id="cpu-chart" aria-label="60-second CPU history"></canvas></div>
         </article>
         <article class="card" id="card-ram">
-          <div class="card-head"><div><div class="title">RAM</div></div><span class="state" id="ram-state">Đang chờ</span></div>
+          <div class="card-head"><div><div class="title">RAM</div></div><span class="state" id="ram-state">Waiting</span></div>
           <div class="reading"><span class="value" id="ram-value">—</span><span class="unit">GiB</span></div>
           <div class="secondary" id="ram-secondary">— / — GiB · —%</div>
-          <div class="spark-wrap"><canvas id="ram-chart" aria-label="Lịch sử RAM 60 giây"></canvas></div>
+          <div class="spark-wrap"><canvas id="ram-chart" aria-label="60-second RAM history"></canvas></div>
         </article>
         <article class="card" id="card-cpu-temp">
-          <div class="card-head"><div><div class="title">Nhiệt độ CPU</div></div><span class="state" id="cpu-temp-state">Đang chờ</span></div>
+          <div class="card-head"><div><div class="title">CPU Temperature</div></div><span class="state" id="cpu-temp-state">Waiting</span></div>
           <div class="reading"><span class="value" id="cpu-temp-value">—</span><span class="unit">°C</span></div>
-          <div class="secondary">Cảm biến gói CPU</div>
-          <div class="spark-wrap"><canvas id="cpu-temp-chart" aria-label="Lịch sử nhiệt độ CPU 60 giây"></canvas></div>
+          <div class="secondary">CPU package sensor</div>
+          <div class="spark-wrap"><canvas id="cpu-temp-chart" aria-label="60-second CPU temperature history"></canvas></div>
         </article>
         <article class="card" id="card-hdd-temp">
-          <div class="card-head"><div><div class="title">Nhiệt độ HDD</div></div><span class="state" id="hdd-temp-state">Đang chờ</span></div>
+          <div class="card-head"><div><div class="title">HDD Temperature</div></div><span class="state" id="hdd-temp-state">Waiting</span></div>
           <div class="reading"><span class="value" id="hdd-temp-value">—</span><span class="unit">°C</span></div>
-          <div class="secondary">Cảm biến SMART</div>
-          <div class="spark-wrap"><canvas id="hdd-temp-chart" aria-label="Lịch sử nhiệt độ HDD 60 giây"></canvas></div>
+          <div class="secondary">SMART sensor</div>
+          <div class="spark-wrap"><canvas id="hdd-temp-chart" aria-label="60-second HDD temperature history"></canvas></div>
         </article>
       </section>
 
-      <section class="bottom-row" aria-label="Hoạt động ổ đĩa và mạng">
+      <section class="bottom-row" aria-label="Disk and network activity">
         <article class="card" id="card-disk-io">
-          <div class="card-head"><div><div class="title">Đọc / ghi HDD</div></div><span class="state" id="disk-io-state">Đang chờ</span></div>
-          <div class="reading"><span class="value" id="disk-read-value">—</span><span class="unit">đọc KiB/s</span></div>
-          <div class="secondary" id="disk-write-value">Ghi — KiB/s</div>
-          <div class="spark-wrap"><canvas id="disk-io-chart" aria-label="Lịch sử đọc ghi HDD 60 giây"></canvas></div>
-          <div class="plot-time" aria-hidden="true"><span>60 giây trước</span><span>Hiện tại</span></div>
-          <div class="legend"><span><i class="swatch blue"></i>Đọc</span><span><i class="swatch yellow"></i>Ghi</span></div>
+          <div class="card-head"><div><div class="title">Disk Read / Write</div></div><span class="state" id="disk-io-state">Waiting</span></div>
+          <div class="reading"><span class="value" id="disk-read-value">—</span><span class="unit">read KiB/s</span></div>
+          <div class="secondary" id="disk-write-value">Write — KiB/s</div>
+          <div class="spark-wrap"><canvas id="disk-io-chart" aria-label="60-second disk I/O history"></canvas></div>
+          <div class="plot-time" aria-hidden="true"><span>60 seconds ago</span><span>Now</span></div>
+          <div class="legend"><span><i class="swatch blue"></i>Read</span><span><i class="swatch yellow"></i>Write</span></div>
         </article>
         <article class="card" id="card-network">
-          <div class="card-head"><div><div class="title">Ethernet</div></div><span class="state" id="network-state">Đang chờ</span></div>
-          <div class="reading"><span class="value" id="network-receive-value">—</span><span class="unit">nhận kbit/s</span></div>
-          <div class="secondary" id="network-send-value">Gửi — kbit/s</div>
-          <div class="spark-wrap"><canvas id="network-chart" aria-label="Lịch sử Ethernet 60 giây"></canvas></div>
-          <div class="plot-time" aria-hidden="true"><span>60 giây trước</span><span>Hiện tại</span></div>
-          <div class="legend"><span><i class="swatch blue"></i>Nhận</span><span><i class="swatch yellow"></i>Gửi</span></div>
+          <div class="card-head"><div><div class="title">Ethernet</div></div><span class="state" id="network-state">Waiting</span></div>
+          <div class="reading"><span class="value" id="network-receive-value">—</span><span class="unit">receive kbit/s</span></div>
+          <div class="secondary" id="network-send-value">Send — kbit/s</div>
+          <div class="spark-wrap"><canvas id="network-chart" aria-label="60-second Ethernet history"></canvas></div>
+          <div class="plot-time" aria-hidden="true"><span>60 seconds ago</span><span>Now</span></div>
+          <div class="legend"><span><i class="swatch blue"></i>Receive</span><span><i class="swatch yellow"></i>Send</span></div>
         </article>
       </section>
     </main>
 
-    <footer class="foot"><details><summary>Nguồn dữ liệu và thiết bị</summary><div class="device">Netdata · lịch sử 60 giây · làm mới mỗi 2 giây</div><div class="device" id="hardware-details"></div><div class="device" id="hdd-temp-secondary"></div><div class="device" id="storage-device">/srv/nas · disk_space./srv/nas · GiB</div>
+    <footer class="foot"><details><summary>Data Sources and Hardware</summary><div class="device">Netdata · 60-second history · refreshes every 2 seconds</div><div class="device" id="hardware-details"></div><div class="device" id="hdd-temp-secondary"></div><div class="device" id="storage-device">/srv/nas · disk_space./srv/nas · GiB</div>
       <div class="device" id="cpu-source">system.cpu · %</div>
       <div class="device" id="ram-source">system.ram · MiB</div>
       <div class="device" id="cpu-temp-source">Package · °C</div>
       <div class="device" id="hdd-temp-source">SMART · °C</div>
       <div class="device" id="disk-io-source">disk.sda · KiB/s</div>
-      <div class="device" id="network-source">enp1s0 · kilobits/s</div></details><span class="stamp" id="updated-at">Chưa có lần cập nhật</span></footer>
+      <div class="device" id="network-source">enp1s0 · kilobits/s</div></details><span class="stamp" id="updated-at">Waiting for first update</span></footer>
   </div>
   <script>
     const COLORS = { green: '#55dec0', blue: '#7caeff', yellow: '#ffcc77', grid: '#ffffff18' };
@@ -232,18 +232,18 @@
       node.classList.remove('stale', 'unavailable', 'disconnected');
       node.removeAttribute('title');
       if (!metric) {
-        node.textContent = 'Mất kết nối';
+        node.textContent = 'Disconnected';
         node.classList.add('disconnected');
       } else if (metric.status === 'live') {
         node.textContent = '';
       } else if (metric.status === 'stale') {
-        node.textContent = `CŨ · ${Math.max(0, Math.round(metric.age_seconds || 0))}s`;
+        node.textContent = `STALE · ${Math.max(0, Math.round(metric.age_seconds || 0))}s`;
         node.classList.add('stale');
-        node.title = metric.error || 'Dữ liệu cũ';
+        node.title = metric.error || 'Stale data';
       } else {
-        node.textContent = 'Thiếu dữ liệu';
+        node.textContent = 'No data';
         node.classList.add('unavailable');
-        node.title = metric.error || 'Không lấy được dữ liệu';
+        node.title = metric.error || 'Unable to fetch data';
       }
     }
     function draw(canvasId, seriesList) {
@@ -312,7 +312,7 @@
     function one(metric, getter) { return metric && metric.latest ? getter({values: metric.latest}) : null; }
     function render(payload) {
       latestPayload = payload;
-      setValue('subtitle', 'Giám sát hệ thống');
+      setValue('subtitle', 'System Monitoring');
       const m = payload.metrics || {};
       const netdataOk = payload.netdata && payload.netdata.status === 'connected';
       const states = Object.values(m).map(x => x.status);
@@ -320,18 +320,18 @@
       const lamp = document.getElementById('global-lamp');
       lamp.classList.remove('live', 'warn', 'down');
       if (!netdataOk) {
-        lamp.classList.add('down'); setValue('global-status', 'Netdata mất kết nối');
+        lamp.classList.add('down'); setValue('global-status', 'Netdata disconnected');
       } else if (bad) {
-        lamp.classList.add('warn'); setValue('global-status', 'Dữ liệu cũ hoặc thiếu');
+        lamp.classList.add('warn'); setValue('global-status', 'Stale or missing data');
       } else {
-        lamp.classList.add('live'); setValue('global-status', 'Trực tiếp');
+        lamp.classList.add('live'); setValue('global-status', 'Live');
       }
       const node = payload.disk || {};
       const nic = payload.interface || {};
       if (window.location.hostname !== '127.0.0.1') {
         document.getElementById('netdata-link').href = `${window.location.protocol}//${window.location.hostname}:19999/`;
       }
-      setValue('hardware-details', `${node.model || 'Ổ NAS'}${node.block_device ? ` · /dev/${node.block_device}` : ''} · ${nic.name || 'enp1s0'} · Netdata ${payload.netdata?.version || '—'}`);
+      setValue('hardware-details', `${node.model || 'NAS drive'}${node.block_device ? ` · /dev/${node.block_device}` : ''} · ${nic.name || 'enp1s0'} · Netdata ${payload.netdata?.version || '—'}`);
       if (node.serial) setValue('hdd-temp-secondary', `Serial ${node.serial}`);
       else if (node.error) setValue('hdd-temp-secondary', node.error);
       if (node.model || node.block_device) {
@@ -349,7 +349,7 @@
       const ramMetric = m.ram;
       const ram = one(ramMetric, ramValues);
       setValue('ram-value', ram ? (ram.used / 1024).toFixed(2) : '—');
-      setValue('ram-secondary', ram ? `${(ram.used / 1024).toFixed(2)} / ${(ram.total / 1024).toFixed(2)} GiB · ${(ram.used / ram.total * 100).toFixed(1)}%` : 'Không có dữ liệu RAM');
+      setValue('ram-secondary', ram ? `${(ram.used / 1024).toFixed(2)} / ${(ram.total / 1024).toFixed(2)} GiB · ${(ram.used / ram.total * 100).toFixed(1)}%` : 'No RAM data');
       setValue('ram-source', `${ramMetric?.chart_id || 'system.ram'} · ${ramMetric?.units || 'MiB'}`);
       draw('ram-chart', [{points: historySeries(ramMetric, ramValues, 'used').map(p => ({time:p.time,value:p.value / 1024})), color: COLORS.blue}]);
 
@@ -366,7 +366,7 @@
       const storageMetric = m.nas;
       const storage = one(storageMetric, storageValues);
       setValue('storage-value', storage ? formatGiB(storage.available) : '—');
-      setValue('storage-secondary', storage ? `Đã dùng ${formatGiB(storage.used)} · Tổng ${formatGiB(storage.total)} · Root dự phòng ${formatGiB(storage.reserved)}` : 'Không có dữ liệu /srv/nas');
+      setValue('storage-secondary', storage ? `Used ${formatGiB(storage.used)} · Total ${formatGiB(storage.total)} · Root reserve ${formatGiB(storage.reserved)}` : 'No data for /srv/nas');
       const storageUsed = historySeries(storageMetric, storageValues, 'used');
       const storageFree = historySeries(storageMetric, storageValues, 'available');
       const storageReserved = historySeries(storageMetric, storageValues, 'reserved');
@@ -378,7 +378,7 @@
       const reads = one(diskMetric, s => dimension(s, 'reads'));
       const writes = one(diskMetric, s => dimension(s, 'writes'));
       setValue('disk-read-value', format(reads === null ? null : Math.abs(reads), 1));
-      setValue('disk-write-value', `Ghi ${writes === null ? '—' : format(Math.abs(writes), 1)} KiB/s`);
+      setValue('disk-write-value', `Write ${writes === null ? '—' : format(Math.abs(writes), 1)} KiB/s`);
       draw('disk-io-chart', [
         {points: history(diskMetric, s => { const v=dimension(s,'reads'); return v===null?null:Math.abs(v); }), color: COLORS.blue},
         {points: history(diskMetric, s => { const v=dimension(s,'writes'); return v===null?null:Math.abs(v); }), color: COLORS.yellow}
@@ -388,7 +388,7 @@
       const received = one(networkMetric, s => dimension(s, 'received'));
       const sent = one(networkMetric, s => dimension(s, 'sent'));
       setValue('network-receive-value', format(received === null ? null : Math.abs(received), 1));
-      setValue('network-send-value', `Gửi ${sent === null ? '—' : format(Math.abs(sent), 1)} kbit/s`);
+      setValue('network-send-value', `Send ${sent === null ? '—' : format(Math.abs(sent), 1)} kbit/s`);
       setValue('network-source', `${networkMetric?.chart_id || 'net.enp1s0'} · ${networkMetric?.units || 'kilobits/s'}`);
       draw('network-chart', [
         {points: history(networkMetric, s => { const v=dimension(s,'received'); return v===null?null:Math.abs(v); }), color: COLORS.blue},
@@ -396,16 +396,16 @@
       ]);
 
       const date = payload.checked_at_local ? new Date(payload.checked_at_local) : new Date();
-      setValue('updated-at', `Cập nhật ${date.toLocaleTimeString('vi-VN', {hour12:false})}`);
+      setValue('updated-at', `Updated ${date.toLocaleTimeString('en-GB', {hour12:false})}`);
       dashboardReachable = true;
     }
     function markDashboardUnavailable(error) {
       dashboardReachable = false;
       const lamp = document.getElementById('global-lamp');
       lamp.classList.remove('live', 'warn'); lamp.classList.add('down');
-      setValue('global-status', 'Dashboard mất kết nối');
-      setValue('subtitle', error || 'Không lấy được dữ liệu mới');
-      setValue('updated-at', 'Giá trị hiện tại bị ẩn vì không có dữ liệu mới');
+      setValue('global-status', 'Dashboard disconnected');
+      setValue('subtitle', error || 'Unable to fetch fresh data');
+      setValue('updated-at', 'Current values are unavailable');
       for (const key of Object.keys(CHARTS)) {
         setState(key, null);
         const ids = key === 'disk_io' ? ['disk-read-value','disk-write-value'] : key === 'network' ? ['network-receive-value','network-send-value'] : key === 'nas' ? ['storage-value','storage-secondary'] : [`${key.replace('_temp','-temp')}-value`];
@@ -420,7 +420,7 @@
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
         render(await response.json());
       } catch (error) {
-        markDashboardUnavailable(`Không kết nối dashboard: ${error.message}`);
+        markDashboardUnavailable(`Unable to reach the dashboard: ${error.message}`);
       } finally {
         window.setTimeout(refresh, 2000);
       }
