@@ -41,4 +41,4 @@ if [ "$ready" -ne 1 ]; then
   exit 1
 fi
 
-exec /usr/bin/firefox --kiosk --new-window "$dashboard_url"
+exec /usr/bin/firefox --new-window "$dashboard_url"

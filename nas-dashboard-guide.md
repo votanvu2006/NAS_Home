@@ -4,11 +4,11 @@
 
 ## Start and open
 
-- The GNOME autostart entry `~/.config/autostart/netdata-dashboard-kiosk.desktop` runs `start-dashboard.sh` after Ubuntu sign-in.
-- The user service `nas-local-dashboard.service` starts the local web server at sign-in and restarts it if it exits. The launcher starts the service if needed, then opens the page in Firefox kiosk mode. It does not wait for Netdata, so a Netdata outage is shown on the page instead of preventing the dashboard from opening.
+- The GNOME autostart entry `~/.config/autostart/netdata-dashboard-kiosk.desktop` runs `start-dashboard.sh` after Ubuntu sign-in. The dashboard opens in a normal Firefox window that can be resized or minimized.
+- The user service `nas-local-dashboard.service` starts the local web server at sign-in and restarts it if it exits. The launcher starts the service if needed, then opens the page in Firefox. It does not wait for Netdata, so a Netdata outage is shown on the page instead of preventing the dashboard from opening.
 - Run `~/nas-setup/start-dashboard.sh` to reopen the NAS dashboard.
 - From the Windows laptop, open `http://192.168.100.3:19998/`. The page's **Netdata Dashboard** link follows the address used to open the page, so it opens the original Agent interface on the same host. On the PC, `~/nas-setup/open-netdata.sh` also opens the original interface from a terminal. Use `Alt+Left` to return to the local dashboard if the link replaced the current page.
-- Use `Alt+F4` to close a kiosk window.
+- Use `Alt+F4` to close the dashboard window.
 
 ## Metrics and source validation
 
