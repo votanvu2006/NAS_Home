@@ -1,8 +1,0 @@
-[Desktop Entry]
-Type=Application
-Name=NAS Dashboard
-Comment=Open the local NAS metrics dashboard in a normal Firefox window
-Exec=/home/votanvu/nas-setup/start-dashboard.sh
-Terminal=false
-NoDisplay=true
-X-GNOME-Autostart-enabled=true
