@@ -69,10 +69,9 @@ curl -fsS http://127.0.0.1:19998/api/metrics
 | `nas-dashboard.html` | Dashboard interface and charts |
 | `nas_dashboard_server.py` | HTTP server and Netdata metrics API |
 | `systemd/nas-local-dashboard.service` | User-level systemd service template |
-| `autostart/netdata-dashboard-kiosk.desktop` | GNOME autostart template that opens a resizable Firefox window |
 | `start-dashboard.sh`, `open-netdata.sh` | Launch scripts for the dashboard and Netdata |
 
-The startup templates reference the original installation under `~/nas-setup`. Update the absolute paths in the `.service` and `.desktop` files if you install under a different directory or user account. See the [operations guide](nas-dashboard-guide.md) for chart sources and service checks.
+The systemd template references the original installation under `~/nas-setup`. Update its absolute paths if you install under a different directory or user account. See the [operations guide](nas-dashboard-guide.md) for manual startup, chart sources, and service checks.
 
 ## Scope
 
